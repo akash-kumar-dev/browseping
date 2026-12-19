@@ -334,7 +334,7 @@ export function SettingsView() {
           BrowsePing {browser.runtime.getManifest().version}. Open source.
         </p>
         <a
-          href="https://github.com/browseping/browser-extension"
+          href="https://github.com/akash-kumar-dev/browseping"
           target="_blank"
           rel="noreferrer"
           className="text-[13.5px] font-medium text-navy hover:underline"

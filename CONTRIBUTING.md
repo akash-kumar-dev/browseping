@@ -228,8 +228,8 @@ Add screenshots for UI changes
 See the [README](README.md#development). Quick start:
 
 ```bash
-git clone https://github.com/browseping/browser-extension.git
-cd browser-extension
+git clone https://github.com/akash-kumar-dev/browseping.git
+cd browseping
 pnpm install
 pnpm dev
 ```
@@ -238,9 +238,9 @@ pnpm dev
 
 - **No network code in 2.0.** Nothing is sent anywhere. Cloud sync is planned as a separate, opt-in module.
 - **Store only the site name.** Never store URLs, paths, page titles or anything typed by the user.
-- **`src/core` has no React or DOM code.** Logic goes there; UI goes in `src/ui` and `src/views`.
+- **`apps/extension/src/core` has no React or DOM code.** Logic goes there; UI goes in `src/ui` and `src/views`.
 - **Icons come from `lucide-react`.** No inline SVG icons, no emoji as icons.
-- **Use the design tokens** in `src/ui/styles.css` (`text-ink`, `bg-surface`, `border-line`...). No raw hex colors in components.
+- **Use the design tokens** in `apps/extension/src/ui/styles.css` (`text-ink`, `bg-surface`, `border-line`...). No raw hex colors in components.
 - **Comments are short and explain why**, not what the code already says.
 
 ## Coding Standards
