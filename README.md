@@ -22,46 +22,38 @@ BrowsePing measures how long the tab in front of you stays in front of you, and 
 - Private windows are never tracked.
 - Optional permissions (browser history) are only requested when you click the button that needs them.
 
-## Browsers
+## Repository
 
-| Browser | Build | Install |
-| --- | --- | --- |
-| Chrome, Edge, Brave, Opera, Vivaldi, Arc | `pnpm build` | Chrome Web Store, or load `.output/chrome-mv3` unpacked |
-| Firefox 115+ | `pnpm build` | Load `.output/firefox-mv3` from `about:debugging` |
-| Safari (macOS) | `pnpm build` | Convert with `xcrun safari-web-extension-packager .output/safari-mv3` and run from Xcode |
+This is a pnpm monorepo.
 
-Release zips for every browser are attached to each [GitHub release](https://github.com/browseping/browser-extension/releases).
+```
+apps/
+  extension/   the browser extension (WXT, React, Dexie)
+  web/         the website, browseping.com (Next.js)
+```
 
 ## Development
 
-Requires Node 20+ and pnpm.
+Requires Node 22+ and pnpm.
 
 ```bash
-git clone https://github.com/browseping/browser-extension.git
-cd browser-extension
+git clone https://github.com/akash-kumar-dev/browseping.git
+cd browseping
 pnpm install
-pnpm dev            # Chrome with hot reload
-pnpm dev:firefox    # Firefox with hot reload
+pnpm dev            # extension in Chrome with hot reload
+pnpm dev:firefox    # extension in Firefox with hot reload
+pnpm dev:web        # website at http://localhost:3000
 ```
 
 | Script | What it does |
 | --- | --- |
-| `pnpm dev` / `pnpm dev:firefox` | Run in a fresh browser profile with hot reload |
-| `pnpm build` | Production builds for Chrome, Firefox, Edge and Safari in `.output/` |
-| `pnpm zip` | Store-ready zips for every browser |
-| `pnpm typecheck` | TypeScript |
+| `pnpm build` | Builds every app (extension for all browsers, and the website) |
+| `pnpm zip` | Store-ready extension zips for every browser |
+| `pnpm typecheck` | TypeScript across the repo |
 
-### Project structure
+Each app has its own README with details: [extension](apps/extension/README.md), [website](apps/web/README.md).
 
-```
-src/
-  entrypoints/       background worker, popup, side panel, dashboard, welcome page
-  core/              tracking, database, metrics, settings. No React.
-  ui/                design tokens, shared components, charts
-  views/             screens shared between the dashboard, popup and side panel
-```
-
-Built with [WXT](https://wxt.dev), React, TypeScript, Tailwind CSS, [Dexie](https://dexie.org) and [Lucide](https://lucide.dev) icons.
+Release zips for every browser are attached to each [GitHub release](https://github.com/akash-kumar-dev/browseping/releases).
 
 ## Contributing
 
@@ -75,6 +67,6 @@ MIT. See [LICENSE](LICENSE).
 
 Thanks to everyone who has contributed to BrowsePing.
 
-<a href="https://github.com/browseping/browser-extension/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=browseping/browser-extension" />
+<a href="https://github.com/akash-kumar-dev/browseping/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=akash-kumar-dev/browseping" />
 </a>

@@ -151,9 +151,9 @@ While we don't currently have a formal bug bounty program, we deeply appreciate 
 
 ## Security Updates
 
-- **Subscribe to updates**: Watch our [GitHub repository](https://github.com/browseping/browser-extension) for security advisories
+- **Subscribe to updates**: Watch our [GitHub repository](https://github.com/akash-kumar-dev/browseping) for security advisories
 - **Follow us**: Stay informed through our [Discord community](https://discord.gg/GdhXuEAZ)
-- **Check regularly**: Review our [changelog](https://github.com/browseping/browser-extension/releases) for security patches
+- **Check regularly**: Review our [changelog](https://github.com/akash-kumar-dev/browseping/releases) for security patches
 
 ## Contact Information
 

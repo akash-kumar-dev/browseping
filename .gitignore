@@ -7,3 +7,7 @@ stats.html
 .env.*
 .DS_Store
 web-ext.config.ts
+.next/
+next-env.d.ts
+.vercel/
+*.tsbuildinfo

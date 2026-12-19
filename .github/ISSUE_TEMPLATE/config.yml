@@ -7,5 +7,5 @@ contact_links:
     url: mailto:support@browseping.com
     about: Contact us directly via email for general inquiries
   - name: Security Vulnerability
-    url: https://github.com/browseping/browser-extension/security/advisories/new
+    url: https://github.com/akash-kumar-dev/browseping/security/advisories/new
     about: Report security vulnerabilities privately (DO NOT create public issues)
