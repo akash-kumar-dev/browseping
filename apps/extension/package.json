@@ -1,6 +1,6 @@
 {
   "name": "@browseping/extension",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "See where your browsing time goes. Simple screen time for your browser, no sign-up.",
   "type": "module",
