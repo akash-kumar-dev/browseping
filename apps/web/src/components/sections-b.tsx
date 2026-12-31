@@ -1,6 +1,5 @@
 'use client';
 
-import { Coffee, Download, EyeOff, Flame, GitFork, Globe, History, KeyboardOff, Play, Plus, Target, Trash2, Upload, VenetianMask } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { duration } from '@/lib/day';
 import { LINKS, external } from '@/lib/links';
@@ -62,9 +61,8 @@ export function Privacy() {
           <span className="strike">/you/private-project/pull/42</span>
         </p>
         <ul className="mt-10 grid gap-x-10 gap-y-5 text-[15px] text-ink-2 sm:grid-cols-2 lg:grid-cols-4">
-          {PROMISES.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-start gap-3">
-              <Icon size={19} className="mt-0.5 shrink-0 text-navy" aria-hidden />
+          {PROMISES.map((text) => (
+            <li key={text} className="border-t border-line-strong pt-3">
               {text}
             </li>
           ))}
@@ -75,23 +73,21 @@ export function Privacy() {
 }
 
 const PROMISES = [
-  { icon: Globe, text: 'Only the site name is kept.' },
-  { icon: EyeOff, text: 'Page addresses and titles are never saved.' },
-  { icon: KeyboardOff, text: 'Nothing you type is read.' },
-  { icon: VenetianMask, text: 'Private windows are never tracked.' },
+  'Only the site name is kept.',
+  'Page addresses and titles are never saved.',
+  'Nothing you type is read.',
+  'Private windows are never tracked.',
 ];
 
 export function MediaSection() {
   const lanes = [
     {
-      icon: Play,
       title: 'Watching a 40-minute lecture, hands off the keyboard',
       result: '40m counted',
       fill: 1,
       note: 'Video or audio keeps the timer going.',
     },
     {
-      icon: Coffee,
       title: 'Reading an article, then walking away for 40 minutes',
       result: '6m counted',
       fill: 0.15,
@@ -108,11 +104,8 @@ export function MediaSection() {
           {lanes.map((lane, i) => (
             <Reveal key={lane.title} delay={i * 160}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <p className="flex items-center gap-2.5 text-[16px] font-medium">
-                  <lane.icon size={18} className="shrink-0 text-ink-3" aria-hidden />
-                  {lane.title}
-                </p>
-                <p className="num semi-wide text-[18px] font-semibold">{lane.result}</p>
+                <p className="text-[16px] font-medium">{lane.title}</p>
+                <p className="num text-[18px] font-semibold">{lane.result}</p>
               </div>
               <div className="relative mt-3 h-12 overflow-hidden rounded-lg bg-sunk">
                 <span
@@ -210,21 +203,17 @@ export function YearSection() {
           </div>
           <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <p className="num text-[15px] text-night-ink-2" aria-live="polite">
-              <span className="semi-wide text-[22px] font-semibold text-night-ink">{duration(shown.minutes)}</span> of focus on{' '}
+              <span className="text-[22px] font-semibold text-night-ink">{duration(shown.minutes)}</span> of focus on{' '}
               {fmt(shown.date)}
             </p>
             <div className="flex gap-10">
               <div>
-                <p className="flex items-center gap-1.5 text-[13px] text-night-ink-2">
-                  <Flame size={14} className="text-[var(--cat-video)]" aria-hidden /> Longest streak
-                </p>
-                <p className="num semi-wide text-[22px] font-semibold">{best} days</p>
+                <p className="text-[13px] text-night-ink-2">Longest streak</p>
+                <p className="num text-[22px] font-semibold">{best} days</p>
               </div>
               <div>
-                <p className="flex items-center gap-1.5 text-[13px] text-night-ink-2">
-                  <Target size={14} className="text-[var(--heat-4)]" aria-hidden /> Daily goal
-                </p>
-                <p className="num semi-wide text-[22px] font-semibold">{duration(goal)}</p>
+                <p className="text-[13px] text-night-ink-2">Daily goal</p>
+                <p className="num text-[22px] font-semibold">{duration(goal)}</p>
               </div>
             </div>
           </div>
@@ -252,10 +241,10 @@ const BACKUP = `{
 
 export function ControlSection() {
   const rows = [
-    { icon: Download, title: 'Export', text: 'Save a full backup as JSON, or your daily totals as CSV for a spreadsheet.' },
-    { icon: Upload, title: 'Restore', text: 'Load a backup into another browser or computer and keep going.' },
-    { icon: History, title: 'Bring in past browsing', text: 'Fill earlier days from your browser history. Those days are marked as estimates.' },
-    { icon: Trash2, title: 'Delete', text: 'Remove one site or everything, whenever you want.' },
+    { title: 'Export', text: 'Save a full backup as JSON, or your daily totals as CSV for a spreadsheet.' },
+    { title: 'Restore', text: 'Load a backup into another browser or computer and keep going.' },
+    { title: 'Bring in past browsing', text: 'Fill earlier days from your browser history. Those days are marked as estimates.' },
+    { title: 'Delete', text: 'Remove one site or everything, whenever you want.' },
   ];
   return (
     <section className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-[var(--space)] gap-y-12 py-24 md:py-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -264,9 +253,8 @@ export function ControlSection() {
           <h2 className="display text-[clamp(2.1rem,4.6vw,4.4rem)]">Your data, to keep or to delete.</h2>
         </Reveal>
         <ul className="mt-12 space-y-7">
-          {rows.map(({ icon: Icon, title, text }, i) => (
-            <Reveal as="li" key={title} delay={i * 90} className="grid grid-cols-[28px_1fr] gap-x-4">
-              <Icon size={20} className="mt-1 text-navy" aria-hidden />
+          {rows.map(({ title, text }) => (
+            <Reveal as="li" key={title} className="border-t border-line pt-5">
               <div>
                 <p className="text-[17px] font-semibold">{title}</p>
                 <p className="mt-1 max-w-[46ch] text-[15px] leading-[1.55] text-ink-2">{text}</p>
@@ -276,7 +264,7 @@ export function ControlSection() {
         </ul>
       </div>
       <Reveal delay={150} className="self-center">
-        <figure className="overflow-hidden rounded-2xl bg-night text-night-ink shadow-[0_40px_90px_-40px_rgb(14_26_58/0.6)]">
+        <figure className="overflow-hidden rounded-2xl bg-night text-night-ink shadow-[0_40px_90px_-40px_rgb(var(--shadow-rgb)/0.6)]">
           <figcaption className="num truncate border-b border-night-line px-4 py-3 text-[13px] text-night-ink-2 sm:px-5">browseping-2026-12-20.json</figcaption>
           <pre className="p-4 text-[12.5px] leading-[1.7] break-words whitespace-pre-wrap sm:p-5 sm:text-[13.5px]">
             <code>{BACKUP}</code>
@@ -308,14 +296,13 @@ export function Install() {
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
           {STORES.map((s, i) => {
             const yours = s.id === browser;
-            const Icon = s.id === 'safari' ? GitFork : Plus;
             return (
               <Reveal as="li" key={s.id} delay={i * 80}>
                 <a
                   href={s.href}
                   {...external(s.href)}
                   className={cx(
-                    'group relative flex h-full flex-col rounded-3xl border bg-paper p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(14_26_58/0.35)]',
+                    'group relative flex h-full flex-col rounded-3xl border bg-paper p-6 transition-[border-color] duration-200',
                     yours ? 'border-navy' : 'border-line hover:border-line-strong',
                   )}
                 >
@@ -324,10 +311,10 @@ export function Install() {
                     <BrowserLogo
                       browser={s.id}
                       size={64}
-                      className="size-12 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12 sm:size-16"
+                      className="size-12 sm:size-16"
                     />
                     <div className="sm:mt-8">
-                      <p className="semi-wide text-[24px] font-semibold tracking-[-0.01em]">{s.name}</p>
+                      <p className="text-[24px] font-semibold tracking-[-0.01em]">{s.name}</p>
                       <p className="mt-1 text-[14.5px] leading-[1.5] text-ink-2">{s.note}</p>
                     </div>
                   </div>
@@ -337,7 +324,7 @@ export function Install() {
                       yours ? 'bg-ink text-paper group-hover:bg-navy' : 'border border-line-strong group-hover:bg-sunk',
                     )}
                   >
-                    <Icon size={16} aria-hidden /> {s.action}
+                    {s.action}
                   </span>
                 </a>
               </Reveal>

@@ -1,16 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
 import { Footer, Nav } from '@/components/frame';
 import { themeScript } from '@/components/theme';
 import './globals.css';
 
-const mona = localFont({
-  src: '../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2',
-  variable: '--font-mona',
-  weight: '200 900',
-  display: 'swap',
-  declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
-});
 
 const title = 'BrowsePing: see where your browsing time goes';
 const description =
@@ -26,14 +18,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f6fa' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a1020' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f5f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#161618' },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mona.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

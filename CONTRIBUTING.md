@@ -239,7 +239,7 @@ pnpm dev
 - **No network code in 2.0.** Nothing is sent anywhere. Cloud sync is planned as a separate, opt-in module.
 - **Store only the site name.** Never store URLs, paths, page titles or anything typed by the user.
 - **`apps/extension/src/core` has no React or DOM code.** Logic goes there; UI goes in `src/ui` and `src/views`.
-- **Icons come from `lucide-react`.** No inline SVG icons, no emoji as icons.
+- **Icons come from `lucide-react`**, and only where a control needs one. No decorative icons, inline SVG icons or emoji as icons.
 - **Use the design tokens** in `apps/extension/src/ui/styles.css` (`text-ink`, `bg-surface`, `border-line`...). No raw hex colors in components.
 - **Comments are short and explain why**, not what the code already says.
 

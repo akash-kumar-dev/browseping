@@ -64,7 +64,7 @@ export function PeriodView({ kind, day, navigate }: { kind: 'week' | 'month'; da
         </div>
         <div className="mt-2 flex flex-wrap items-end gap-x-12 gap-y-4">
           <div>
-            <p className="num wide text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
+            <p className="num text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
               {formatDuration(stats.total)}
             </p>
             <p className="mt-3 text-[14px] text-ink-2">
@@ -78,12 +78,12 @@ export function PeriodView({ kind, day, navigate }: { kind: 'week' | 'month'; da
           <dl className="flex gap-10 pb-1">
             <div>
               <dt className="text-[12.5px] text-ink-3">Daily average</dt>
-              <dd className="num semi-wide mt-0.5 text-[20px] font-semibold text-ink">{formatDuration(stats.dailyAverage)}</dd>
+              <dd className="num mt-0.5 text-[20px] font-semibold text-ink">{formatDuration(stats.dailyAverage)}</dd>
             </div>
             {busiest && busiest[1] > 0 && (
               <div>
                 <dt className="text-[12.5px] text-ink-3">Busiest day</dt>
-                <dd className="semi-wide mt-0.5 text-[20px] font-semibold text-ink">
+                <dd className="mt-0.5 text-[20px] font-semibold text-ink">
                   {kind === 'week' ? formatWeekday(busiest[0], 'short') : formatDayShort(busiest[0])}
                   <span className="num ml-2 text-[13px] font-medium text-ink-3">{formatDuration(busiest[1])}</span>
                 </dd>

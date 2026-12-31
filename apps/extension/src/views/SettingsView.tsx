@@ -137,7 +137,7 @@ export function SettingsView() {
   return (
     <div>
       <header className="mb-8">
-        <h1 className="semi-wide text-[28px] font-semibold tracking-[-0.01em] text-ink">Settings</h1>
+        <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-ink">Settings</h1>
       </header>
 
       <Section title="Tracking" description="What counts as time on a site.">

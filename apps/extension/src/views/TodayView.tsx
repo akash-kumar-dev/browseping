@@ -37,7 +37,7 @@ export function TodayView({ day, navigate }: { day: string; navigate: Navigate }
             )}
           </div>
         </div>
-        <p className="num wide mt-2 text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
+        <p className="num mt-2 text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
           {formatDuration(stats.total)}
         </p>
         <p className="mt-3 text-[14px] text-ink-2">

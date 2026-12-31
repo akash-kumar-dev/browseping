@@ -1,4 +1,3 @@
-import { HardDrive, Pin, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { openDashboard } from '@/core/navigation';
 import { dailyGoalMinutes, onboardingDone } from '@/core/settings';
@@ -6,10 +5,10 @@ import { Button, Logo, Segmented } from '@/ui/components';
 import { useSetting } from '@/ui/hooks';
 import { HistoryImportControl } from '@/views/HistoryImport';
 
-const FACTS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: HardDrive, title: 'Stays in your browser', text: 'Everything BrowsePing records is saved in this browser and is not sent anywhere. No sign-up needed.' },
-  { icon: ShieldCheck, title: 'Only site names', text: 'BrowsePing saves names like github.com, never the pages you open or what you type.' },
-  { icon: Pin, title: 'Pin it to your toolbar', text: 'Open the extensions menu and pin BrowsePing to see today at a glance.' },
+const FACTS: { title: string; text: string }[] = [
+  { title: 'Stays in your browser', text: 'Everything BrowsePing records is saved in this browser and is not sent anywhere. No sign-up needed.' },
+  { title: 'Only site names', text: 'BrowsePing saves names like github.com, never the pages you open or what you type.' },
+  { title: 'Pin it to your toolbar', text: 'Open the extensions menu and pin BrowsePing to see today at a glance.' },
 ];
 
 export function Welcome() {
@@ -20,7 +19,7 @@ export function Welcome() {
     <div className="min-h-screen px-6 py-12 md:py-20">
       <div className="mx-auto max-w-[640px]">
         <Logo size={28} />
-        <h1 className="wide mt-10 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
+        <h1 className="mt-10 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
           See where your browsing time goes.
         </h1>
         <p className="mt-4 max-w-[56ch] text-[15px] text-ink-2">
@@ -29,10 +28,9 @@ export function Welcome() {
         </p>
 
         <ul className="mt-10 grid gap-6 sm:grid-cols-3">
-          {FACTS.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Icon size={18} className="text-navy" aria-hidden />
-              <p className="mt-2 text-[13.5px] font-semibold text-ink">{title}</p>
+          {FACTS.map(({ title, text }) => (
+            <li key={title} className="border-t border-line-strong pt-3">
+              <p className="text-[13.5px] font-semibold text-ink">{title}</p>
               <p className="mt-1 text-[13px] text-ink-2">{text}</p>
             </li>
           ))}

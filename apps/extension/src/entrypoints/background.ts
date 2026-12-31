@@ -92,7 +92,7 @@ export default defineBackground(() => {
     const span = await openSpan.getValue();
     const live = span ? Math.max(0, (Date.now() - span.since) / 1000) : 0;
     const total = rows.reduce((sum, r) => sum + r.seconds, 0) + live;
-    await browser.action.setBadgeBackgroundColor({ color: '#1D3A8A' });
+    await browser.action.setBadgeBackgroundColor({ color: '#0B66D8' });
     await browser.action.setBadgeText({ text: total >= 60 ? formatBadge(total) : '' });
   }
 

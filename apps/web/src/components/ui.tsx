@@ -100,13 +100,13 @@ export function InstallButton({ className, tone = 'ink' }: { className?: string;
       href={LINKS[browser]}
       {...external(LINKS[browser])}
       className={cx(
-        'semi-wide group inline-flex min-h-12 items-center gap-2.5 rounded-full pr-6 pl-2 text-[15px] font-semibold transition-[background-color,transform] duration-200 active:scale-[0.98]',
-        tone === 'ink' ? 'bg-ink text-paper hover:bg-navy' : 'bg-white text-[#0e1a3a] hover:bg-[#e3eafc]',
+        'press inline-flex min-h-12 items-center gap-2.5 rounded-full pr-6 pl-2 text-[15px] font-semibold',
+        tone === 'ink' ? 'bg-ink text-paper hover:bg-navy' : 'bg-night-ink text-night hover:bg-white',
         className,
       )}
     >
       <span className="inline-grid size-8 place-items-center rounded-full bg-white">
-        <BrowserLogo browser={browser} size={22} className="transition-transform duration-500 group-hover:rotate-[360deg]" />
+        <BrowserLogo browser={browser} size={22} />
       </span>
       Add to {BROWSER_NAME[browser]}
       <span className="text-[13px] font-medium opacity-70">Free</span>
