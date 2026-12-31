@@ -28,7 +28,7 @@ export function FocusPanel({
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-[13px] font-medium text-ink-2">Focus score</h2>
-          <p className="num wide mt-1 text-[32px] leading-none font-semibold text-ink">
+          <p className="num mt-1 text-[32px] leading-none font-semibold text-ink">
             {focus.score ?? '–'}
             {focus.score !== null && <span className="text-[15px] font-medium text-ink-3"> /100</span>}
           </p>

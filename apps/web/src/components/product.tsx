@@ -28,16 +28,16 @@ export function Popup({
   return (
     <div
       className={cx(
-        'w-[340px] overflow-hidden rounded-2xl border border-line bg-paper text-[13px] shadow-[0_30px_80px_-30px_rgb(14_26_58/0.35),0_2px_6px_rgb(14_26_58/0.06)]',
+        'w-[340px] overflow-hidden rounded-2xl border border-line bg-paper text-[13px] shadow-[0_30px_80px_-30px_rgb(var(--shadow-rgb)/0.35),0_2px_6px_rgb(var(--shadow-rgb)/0.06)]',
         className,
       )}
     >
       <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
         <span className="inline-flex items-center gap-2">
           <img src="/logo.png" width={20} height={20} alt="" />
-          <span className="semi-wide text-[15px] font-semibold tracking-[-0.01em]">BrowsePing</span>
+          <span className="text-[15px] font-semibold tracking-[-0.01em]">BrowsePing</span>
         </span>
-        <Pause size={15} className="text-ink-3" aria-hidden />
+        <Pause size={16} className="text-ink-3" aria-hidden />
       </div>
       <div className="space-y-4 px-4 pt-4 pb-4">
         <div className={cx('flex h-10 items-center gap-2.5 rounded-lg border border-line bg-surface px-3', !live && 'text-ink-2')}>
@@ -54,7 +54,7 @@ export function Popup({
         </div>
         <div>
           <p className="text-[12.5px] text-ink-3">Today</p>
-          <p className="num wide text-[42px] leading-[1.05] font-semibold tracking-[-0.02em]">{duration(total)}</p>
+          <p className="num text-[42px] leading-[1.05] font-semibold tracking-[-0.02em]">{duration(total)}</p>
         </div>
         <Ribbon minute={minute} overrides={overrides} compact />
         <div>
@@ -80,7 +80,7 @@ export function Popup({
         <div className="flex items-center gap-4 rounded-lg border border-line bg-surface px-3 py-2.5">
           <div>
             <p className="text-[12px] text-ink-3">Focus score</p>
-            <p className="num wide text-[22px] font-semibold">{stats.score ?? '–'}</p>
+            <p className="num text-[22px] font-semibold">{stats.score ?? '–'}</p>
           </div>
           <div className="h-8 w-px bg-line" />
           <div>
@@ -110,16 +110,18 @@ export function Ribbon({
   compact = false,
   from = 8 * 60,
   to = 23.5 * 60,
+  className,
 }: {
   minute: number;
   overrides: Overrides;
   compact?: boolean;
+  className?: string;
   from?: number;
   to?: number;
 }) {
   const span = to - from;
   return (
-    <div className={cx('relative overflow-hidden rounded-md bg-sunk', compact ? 'h-6' : 'h-11')} aria-hidden>
+    <div className={cx('relative overflow-hidden rounded-md', className ?? cx('bg-sunk', compact ? 'h-6' : 'h-11'))} aria-hidden>
       {SAMPLE_DAY.filter((s) => s.start < minute).map((s, i) => {
         const end = Math.min(s.end, minute);
         return (

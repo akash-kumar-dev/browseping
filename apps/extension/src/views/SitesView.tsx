@@ -34,7 +34,7 @@ export function SitesView({ navigate }: { navigate: Navigate }) {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="semi-wide text-[28px] font-semibold tracking-[-0.01em] text-ink">Sites</h1>
+          <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-ink">Sites</h1>
           <p className="mt-1 text-[14px] text-ink-2">
             <span className="num">{stats.sites.length}</span> sites,{' '}
             <span className="num">{formatDuration(stats.total)}</span> in the last {range === 365 ? 'year' : `${range} days`}.

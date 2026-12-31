@@ -45,21 +45,21 @@ export function YearView({ year, navigate }: { year: number; navigate: Navigate 
           </div>
         </div>
         <div className="mt-2 flex flex-wrap items-end gap-x-12 gap-y-4">
-          <p className="num wide text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
+          <p className="num text-[64px] leading-[1] font-semibold tracking-[-0.02em] text-ink">
             {formatDuration(stats.total)}
           </p>
           <dl className="flex gap-10 pb-1">
             <div>
               <dt className="text-[12.5px] text-ink-3">Days with browsing</dt>
-              <dd className="num semi-wide mt-0.5 text-[20px] font-semibold text-ink">{stats.activeDays}</dd>
+              <dd className="num mt-0.5 text-[20px] font-semibold text-ink">{stats.activeDays}</dd>
             </div>
             <div>
               <dt className="text-[12.5px] text-ink-3">Daily average</dt>
-              <dd className="num semi-wide mt-0.5 text-[20px] font-semibold text-ink">{formatDuration(stats.dailyAverage)}</dd>
+              <dd className="num mt-0.5 text-[20px] font-semibold text-ink">{formatDuration(stats.dailyAverage)}</dd>
             </div>
             <div>
               <dt className="text-[12.5px] text-ink-3">Longest focus streak</dt>
-              <dd className="num semi-wide mt-0.5 text-[20px] font-semibold text-ink">
+              <dd className="num mt-0.5 text-[20px] font-semibold text-ink">
                 {longest} {longest === 1 ? 'day' : 'days'}
               </dd>
             </div>

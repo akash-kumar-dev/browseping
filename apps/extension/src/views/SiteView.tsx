@@ -43,7 +43,7 @@ export function SiteView({ site, navigate }: { site: string; navigate: Navigate 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <SiteIcon site={site} category={category} size={32} />
-            <h1 className="semi-wide text-[28px] font-semibold tracking-[-0.01em] text-ink">{site}</h1>
+            <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-ink">{site}</h1>
           </div>
           <div className="flex items-center gap-2">
             <CategorySelect
@@ -85,7 +85,7 @@ export function SiteView({ site, navigate }: { site: string; navigate: Navigate 
         ].map(([label, value]) => (
           <div key={label as string}>
             <dt className="text-[12.5px] text-ink-3">{label}</dt>
-            <dd className="num semi-wide mt-0.5 text-[24px] font-semibold text-ink">{formatDuration(value as number)}</dd>
+            <dd className="num mt-0.5 text-[24px] font-semibold text-ink">{formatDuration(value as number)}</dd>
           </div>
         ))}
       </dl>

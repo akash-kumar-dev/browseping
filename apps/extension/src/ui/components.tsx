@@ -17,7 +17,7 @@ export function Logo({ size = 22, wordmark = true }: { size?: number; wordmark?:
   return (
     <span className="inline-flex items-center gap-2">
       <img src="/icon/48.png" width={size} height={size} alt="" className="shrink-0" />
-      {wordmark && <span className="semi-wide text-[15px] font-semibold tracking-[-0.01em] text-ink">BrowsePing</span>}
+      {wordmark && <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">BrowsePing</span>}
     </span>
   );
 }
@@ -41,7 +41,7 @@ export function Button({
     <button
       type="button"
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
+        'press inline-flex items-center justify-center gap-1.5 rounded-md font-medium disabled:pointer-events-none disabled:opacity-50',
         size === 'sm' ? 'h-7 px-2.5 text-[12.5px]' : 'h-9 px-3.5 text-[13.5px]',
         buttonStyles[variant],
         className,
@@ -63,7 +63,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        'inline-flex h-8 w-8 items-center justify-center rounded-md text-ink-2 transition-colors hover:bg-sunk hover:text-ink disabled:opacity-40',
+        'press inline-flex h-8 w-8 items-center justify-center rounded-md text-ink-2 hover:bg-sunk hover:text-ink disabled:opacity-40',
         className,
       )}
       {...props}
@@ -115,7 +115,7 @@ export function Segmented<T extends string | number>({
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'h-7 rounded-[5px] px-3 text-[12.5px] font-medium transition-colors',
+            'press h-7 rounded-[5px] px-3 text-[12.5px] font-medium',
             o.value === value ? 'bg-surface text-ink shadow-[0_0_0_1px_var(--line)]' : 'text-ink-2 hover:text-ink',
           )}
         >
@@ -292,7 +292,7 @@ export function ConfirmDialog({
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-[#0a1020]/40" />
+        <Dialog.Overlay className="fixed inset-0 bg-black/45" />
         <Dialog.Content className="fixed top-1/2 left-1/2 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-line bg-surface p-5 shadow-[0_12px_40px_rgba(14,26,58,0.18)]">
           <Dialog.Title className="text-[16px] font-semibold text-ink">{title}</Dialog.Title>
           <Dialog.Description className="mt-1.5 text-[13.5px] text-ink-2">{description}</Dialog.Description>

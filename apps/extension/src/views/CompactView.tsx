@@ -59,7 +59,7 @@ export function CompactView({ surface }: { surface: 'popup' | 'sidepanel' }) {
 
         <div>
           <p className="text-[12.5px] text-ink-3">Today</p>
-          <p className="num wide text-[44px] leading-[1.05] font-semibold tracking-[-0.02em] text-ink">
+          <p className="num text-[44px] leading-[1.05] font-semibold tracking-[-0.02em] text-ink">
             {formatDuration(stats.total)}
           </p>
           <p className="mt-1 min-h-[19px] text-[12.5px] text-ink-2">

@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarDays, CalendarRange, LayoutDashboard, List, MousePointerClick, PanelRight, RotateCcw, Settings, Shuffle, Sun, Target } from 'lucide-react';
+import { CalendarDays, CalendarRange, Clock3, Globe, LayoutGrid, RotateCcw, Settings } from 'lucide-react';
 import { CATEGORIES, CATEGORY_ORDER, clock, duration, statsAt, timer, type CategoryId } from '@/lib/day';
 import { useDay } from './day-context';
 import { CategoryBar, Popup } from './product';
@@ -21,7 +21,7 @@ export function FocusSection() {
 
       <Reveal delay={120} className="self-end">
         <div className="flex items-end gap-6">
-          <p className="num wide text-[clamp(7rem,16vw,13rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-navy">
+          <p className="num text-[clamp(7rem,16vw,13rem)] leading-[0.8] font-semibold tracking-[-0.04em] text-navy">
             {stats.score ?? '–'}
           </p>
           <p className="pb-3 text-[14px] text-ink-3">
@@ -33,14 +33,14 @@ export function FocusSection() {
         <dl className="mt-10 divide-y divide-line border-y border-line text-[15px]">
           <div className="flex items-baseline justify-between gap-4 py-3.5">
             <dt className="flex items-center gap-2.5">
-              <Target size={17} className="text-[var(--cat-learning)]" aria-hidden />
+              <span className="h-3 w-1.5 rounded-full bg-[var(--cat-learning)]" aria-hidden />
               Focus <span className="text-ink-3">learning, work</span>
             </dt>
             <dd className="num font-semibold">{duration(stats.focus)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-4 py-3.5">
             <dt className="flex items-center gap-2.5">
-              <Shuffle size={17} className="text-[var(--cat-social)]" aria-hidden />
+              <span className="h-3 w-1.5 rounded-full bg-[var(--cat-social)]" aria-hidden />
               Distraction <span className="text-ink-3">social, video, shopping</span>
             </dt>
             <dd className="num font-semibold">{duration(stats.distraction)}</dd>
@@ -75,31 +75,25 @@ const weekMax = Math.max(...WEEK.map((d) => Object.values(d.split).reduce((a, b)
 
 function DashboardWindow({ visit }: { visit: number }) {
   const nav = [
-    { icon: Sun, label: 'Today' },
+    { icon: Clock3, label: 'Today' },
     { icon: CalendarRange, label: 'Week', on: true },
     { icon: CalendarDays, label: 'Month' },
-    { icon: LayoutDashboard, label: 'Year' },
-    { icon: List, label: 'Sites' },
+    { icon: LayoutGrid, label: 'Year' },
+    { icon: Globe, label: 'Sites' },
     { icon: Settings, label: 'Settings' },
   ];
   const sunday = statsAt(23 * 60 + 30);
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_100px_-40px_rgb(14_26_58/0.4)]">
-      <div className="flex items-center gap-2 border-b border-line bg-sunk/70 px-4 py-3">
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="size-2.5 rounded-full bg-line-strong" />
-        <span className="ml-4 h-6 max-w-[260px] flex-1 rounded-md bg-surface" />
-      </div>
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_100px_-40px_rgb(var(--shadow-rgb)/0.4)]">
       <div className="grid grid-cols-[150px_minmax(0,1fr)] text-[13px] max-md:grid-cols-1">
         <nav className="space-y-0.5 border-r border-line bg-paper p-3 max-md:hidden">
           <p className="mb-3 flex items-center gap-2 px-2 pt-1">
             <img src="/logo.png" width={18} height={18} alt="" />
-            <span className="semi-wide font-semibold">BrowsePing</span>
+            <span className="font-semibold">BrowsePing</span>
           </p>
           {nav.map(({ icon: Icon, label, on }) => (
             <p key={label} className={cx('flex items-center gap-2 rounded-md px-2 py-1.5', on ? 'bg-navy-soft font-medium text-navy' : 'text-ink-2')}>
-              <Icon size={14} aria-hidden /> {label}
+              <Icon size={15} aria-hidden /> {label}
             </p>
           ))}
         </nav>
@@ -107,7 +101,7 @@ function DashboardWindow({ visit }: { visit: number }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-ink-3">This week</p>
-              <p className="num wide text-[30px] font-semibold tracking-[-0.02em]">{duration(Math.floor(weekTotal + visit / 60))}</p>
+              <p className="num text-[30px] font-semibold tracking-[-0.02em]">{duration(Math.floor(weekTotal + visit / 60))}</p>
             </div>
             <p className="flex items-center gap-2 rounded-full border border-line bg-paper py-1.5 pr-3 pl-2">
               <SiteMark site="browseping.com" size={16} />
@@ -160,7 +154,7 @@ export function Surfaces() {
             <DashboardWindow visit={visit} />
           </Reveal>
           <Reveal delay={260} className="pointer-events-none absolute -top-16 right-0 hidden w-[300px] lg:block">
-            <div className="float">
+            <div>
               <Popup stats={full} minute={23 * 60 + 30} overrides={{}} visit={visit} className="w-[300px] origin-top-right scale-[0.92]" />
             </div>
           </Reveal>
@@ -169,12 +163,9 @@ export function Surfaces() {
           The browseping.com timer is live. It counts while this tab is in front, the way BrowsePing does.
         </p>
         <ul className="mt-12 grid gap-x-10 gap-y-8 text-[15px] leading-[1.55] md:grid-cols-3">
-          {SURFACES.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <span className="inline-grid size-10 place-items-center rounded-xl bg-navy-soft text-navy">
-                <Icon size={19} aria-hidden />
-              </span>
-              <p className="mt-4 font-semibold">{title}</p>
+          {SURFACES.map(({ title, text }) => (
+            <li key={title} className="border-t border-line-strong pt-4">
+              <p className="font-semibold">{title}</p>
               <p className="mt-1 text-ink-2">{text}</p>
             </li>
           ))}
@@ -185,9 +176,9 @@ export function Surfaces() {
 }
 
 const SURFACES = [
-  { icon: MousePointerClick, title: 'Popup', text: "Click the icon for today: the site you're on, your total and your top sites." },
-  { icon: PanelRight, title: 'Side panel', text: "Keep today open next to the page you're working on. Chrome, Edge and Firefox." },
-  { icon: LayoutDashboard, title: 'Dashboard', text: 'A full tab with your week, month and year, every site, and settings.' },
+  { title: 'Popup', text: "Click the icon for today: the site you're on, your total and your top sites." },
+  { title: 'Side panel', text: "Keep today open next to the page you're working on. Chrome, Edge and Firefox." },
+  { title: 'Dashboard', text: 'A full tab with your week, month and year, every site, and settings.' },
 ];
 
 export function TryCategories() {
@@ -203,7 +194,7 @@ export function TryCategories() {
           it. Try it on the sample day.
         </p>
         <div className="mt-10 flex items-end gap-5">
-          <p className="num wide text-[88px] leading-[0.85] font-semibold tracking-[-0.04em] text-navy">{stats.score ?? '–'}</p>
+          <p className="num text-[88px] leading-[0.85] font-semibold tracking-[-0.04em] text-navy">{stats.score ?? '–'}</p>
           <p className="pb-1 text-[14px] text-ink-3">
             focus score
             <br />
@@ -246,7 +237,7 @@ export function TryCategories() {
           disabled={!changed}
           className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-ink-2 hover:text-ink disabled:opacity-0"
         >
-          <RotateCcw size={14} aria-hidden /> Back to the defaults
+          <RotateCcw size={15} aria-hidden /> Back to the defaults
         </button>
       </Reveal>
     </section>
