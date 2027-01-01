@@ -1,0 +1,336 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #f5f5f7;
+  --surface: #ffffff;
+  --sunk: #ececef;
+  --line: #e2e2e6;
+  --line-strong: #d0d0d5;
+  --ink: #1d1d1f;
+  --ink-2: #57575c;
+  --ink-3: #6e6e73;
+  --navy: #0b66d8;
+  --navy-soft: #e6effc;
+  --ping: #00a6c8;
+  --night: #1c1c1e;
+  --night-2: #2c2c2e;
+  --night-line: #3a3a3c;
+  --night-ink: #f5f5f7;
+  --night-ink-2: #a1a1a6;
+
+  --cat-learning: #007aff;
+  --cat-work: #2aa9be;
+  --cat-reading: #af52de;
+  --cat-social: #ff2d55;
+  --cat-video: #ff9500;
+  --cat-shopping: #a2845e;
+  --cat-other: #8e8e93;
+
+  --heat-0: #2c2c2e;
+  --heat-1: #0f4d2a;
+  --heat-2: #1a7a3f;
+  --heat-3: #2fb35a;
+  --heat-4: #6cd890;
+
+  --space: clamp(1.25rem, 4vw, 5rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-rgb: 0 0 0;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #161618;
+  --surface: #232325;
+  --sunk: #1c1c1e;
+  --line: #2f2f32;
+  --line-strong: #434346;
+  --ink: #f5f5f7;
+  --ink-2: #b0b0b5;
+  --ink-3: #8e8e93;
+  --navy: #2f8cff;
+  --navy-soft: #13294a;
+  --ping: #40c8e0;
+  --night: #0e0e10;
+  --night-2: #1f1f22;
+  --night-line: #2c2c2f;
+
+  --cat-learning: #0a84ff;
+  --cat-work: #40c8e0;
+  --cat-reading: #bf5af2;
+  --cat-social: #ff375f;
+  --cat-video: #ff9f0a;
+  --cat-shopping: #ac8e68;
+  --cat-other: #98989d;
+
+  --heat-0: #232325;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-ping: var(--ping);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-ink: var(--night-ink);
+  --color-night-ink-2: var(--night-ink-2);
+}
+
+@layer base {
+  html {
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--navy-soft);
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .wrap {
+    padding-inline: var(--space);
+    margin-inline: auto;
+    max-width: 92rem;
+  }
+}
+
+.ping-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ping);
+}
+.ping-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ping);
+  animation: ping-pulse 1.8s ease-out infinite;
+}
+@keyframes ping-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.press {
+  transition-property: transform, background-color, color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+.scrub {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  position: relative;
+  z-index: 2;
+}
+.scrub::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.scrub::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 140px;
+  background: transparent;
+  border: 0;
+}
+.scrub::-moz-range-thumb {
+  width: 18px;
+  height: 140px;
+  background: transparent;
+  border: 0;
+}
+.scrub:focus-visible {
+  outline: none;
+}
+.scrub:focus-visible + .playhead > span:last-child {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.heat-cell {
+  transition: transform 0.25s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .heat-cell:hover {
+    transform: scale(1.5);
+  }
+}
+
+.lane-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+[data-shown] .lane-fill {
+  animation: lane 2.6s var(--ease-out) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes lane {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+.line {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.06em;
+  vertical-align: top;
+}
+.line > span {
+  display: inline-block;
+  animation: rise 1s var(--ease-out) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+.fade-up {
+  animation: fade-up 0.9s var(--ease-out) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.strike {
+  background: linear-gradient(var(--cat-social), var(--cat-social)) left 55% / 0% 3px no-repeat;
+  transition:
+    background-size 0.9s var(--ease-out) 0.5s,
+    color 0.9s var(--ease-out) 0.5s;
+}
+[data-shown] .strike {
+  background-size: 100% 3px;
+  color: var(--ink-3);
+}
+
+.heat-in {
+  opacity: 0;
+  scale: 0.2;
+}
+[data-shown] .heat-in {
+  animation: heat-in 0.6s var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes heat-in {
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line > span,
+  .fade-up,
+  [data-shown] .heat-in {
+    animation: none;
+  }
+  .heat-in {
+    opacity: 1;
+    scale: 1;
+  }
+  .strike {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .press:active {
+    transform: none;
+  }
+  .ping-dot::after {
+    animation: none;
+  }
+  .lane-fill,
+  [data-shown] .lane-fill {
+    animation: none;
+    transform: none;
+  }
+  .heat-cell {
+    transition: none;
+  }
+}
+
+.menu-in {
+  animation: menu-in 0.28s var(--ease-out);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
+  }
+}
+

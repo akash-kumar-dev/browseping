@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --paper: #f5f5f7;
+  --surface: #ffffff;
+  --sunk: #ececef;
+  --line: #e2e2e6;
+  --line-strong: #d0d0d5;
+  --ink: #1d1d1f;
+  --ink-2: #57575c;
+  --ink-3: #6e6e73;
+  --navy: #0b66d8;
+  --navy-soft: #e6effc;
+  --ping: #00a6c8;
+  --positive: #248a3d;
+  --negative: #d70015;
+  --negative-soft: #fdecee;
+
+  --cat-learning: #007aff;
+  --cat-work: #2aa9be;
+  --cat-reading: #af52de;
+  --cat-social: #ff2d55;
+  --cat-video: #ff9500;
+  --cat-shopping: #a2845e;
+  --cat-other: #8e8e93;
+
+  --heat-0: #ececef;
+  --heat-1: #bfe5c8;
+  --heat-2: #7ccd92;
+  --heat-3: #34b45a;
+  --heat-4: #1d7a3e;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #161618;
+  --surface: #232325;
+  --sunk: #1c1c1e;
+  --line: #2f2f32;
+  --line-strong: #434346;
+  --ink: #f5f5f7;
+  --ink-2: #b0b0b5;
+  --ink-3: #8e8e93;
+  --navy: #2f8cff;
+  --navy-soft: #13294a;
+  --ping: #40c8e0;
+  --positive: #30d158;
+  --negative: #ff453a;
+  --negative-soft: #3a1c1c;
+
+  --cat-learning: #0a84ff;
+  --cat-work: #40c8e0;
+  --cat-reading: #bf5af2;
+  --cat-social: #ff375f;
+  --cat-video: #ff9f0a;
+  --cat-shopping: #ac8e68;
+  --cat-other: #98989d;
+
+  --heat-0: #232325;
+  --heat-1: #0f4d2a;
+  --heat-2: #1a7a3f;
+  --heat-3: #2fb35a;
+  --heat-4: #6cd890;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-ping: var(--ping);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--navy-soft);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.press {
+  transition-property: transform, background-color, color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+}
+
+@keyframes ping-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ping);
+}
+.ping-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ping);
+  animation: ping-pulse 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping-dot::after {
+    animation: none;
+  }
+}

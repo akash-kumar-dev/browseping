@@ -1,53 +1,15 @@
 {
   "name": "browseping",
-  "version": "1.0.0",
-  "description": "A browser extension to socialize browsing experiences",
-  "main": "index.js",
+  "private": true,
+  "description": "See where your browsing time goes. Simple screen time for your browser, no sign-up.",
+  "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development webpack --watch --config webpack.config.js",
-    "build": "NODE_ENV=production webpack --config webpack.config.js",
-    "analyze": "NODE_ENV=production ANALYZE=true webpack --config webpack.config.js",
-    "type-check": "tsc --noEmit"
+    "dev": "pnpm --filter @browseping/extension dev",
+    "dev:firefox": "pnpm --filter @browseping/extension dev:firefox",
+    "dev:web": "pnpm --filter @browseping/web dev",
+    "build": "pnpm -r build",
+    "zip": "pnpm --filter @browseping/extension zip",
+    "typecheck": "pnpm -r typecheck"
   },
-  "keywords": [
-    "browser extension",
-    "social",
-    "browsing"
-  ],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "@types/chrome": "^0.0.326",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "@types/react-router-dom": "^5.3.3",
-    "autoprefixer": "^10.4.21",
-    "copy-webpack-plugin": "^13.0.0",
-    "css-loader": "^7.1.2",
-    "css-minimizer-webpack-plugin": "^7.0.2",
-    "html-webpack-plugin": "^5.6.3",
-    "postcss": "^8.5.6",
-    "postcss-loader": "^8.1.1",
-    "style-loader": "^4.0.0",
-    "tailwindcss": "^4.1.10",
-    "terser-webpack-plugin": "^5.3.14",
-    "ts-loader": "^9.5.2",
-    "typescript": "^5.8.3",
-    "webpack": "^5.99.9",
-    "webpack-bundle-analyzer": "^4.10.2",
-    "webpack-cli": "^6.0.1"
-  },
-  "dependencies": {
-    "@tailwindcss/postcss": "^4.1.10",
-    "dotenv-webpack": "^8.1.0",
-    "linkify-react": "^4.3.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-hot-toast": "^2.5.2",
-    "react-icons": "^5.5.0",
-    "react-paginate": "^8.3.0",
-    "react-router-dom": "^7.7.0",
-    "recharts": "^3.0.2"
-  }
+  "packageManager": "pnpm@11.20.0"
 }
