@@ -75,6 +75,10 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'egghead.io': 'learning',
   'pluralsight.com': 'learning',
   'datacamp.com': 'learning',
+  'sololearn.com': 'learning',
+  'simplilearn.com': 'learning',
+  'scaler.com': 'learning',
+  'classcentral.com': 'learning',
 
   // Work
   'github.com': 'work',
@@ -129,6 +133,11 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'localhost': 'work',
   'overleaf.com': 'work',
   'canva.com': 'work',
+  'airtable.com': 'work',
+  'zapier.com': 'work',
+  'digitalocean.com': 'work',
+  'mongodb.com': 'work',
+  'huggingface.co': 'work',
 
   // Reading
   'medium.com': 'reading',
@@ -158,7 +167,12 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'wired.com': 'reading',
   'news.google.com': 'reading',
   'inshorts.com': 'reading',
-
+  'forbes.com': 'reading',
+  'bloomberg.com': 'reading',
+  'ft.com': 'reading',
+  'business-standard.com': 'reading',
+  'scroll.in': 'reading',
+  
   // Social
   'x.com': 'social',
   'twitter.com': 'social',
@@ -179,6 +193,9 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'messenger.com': 'social',
   'sharechat.com': 'social',
   'mastodon.social': 'social',
+  'vk.com': 'social',
+  'weibo.com': 'social',
+  'bereal.com': 'social',
 
   // Video
   'youtube.com': 'video',
@@ -201,6 +218,9 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'mxplayer.in': 'video',
   'spotify.com': 'video',
   'music.youtube.com': 'video',
+  'dailymotion.com': 'video',
+  'plex.tv': 'video',
+  'rumble.com': 'video',
 
   // Shopping
   'amazon.in': 'shopping',
@@ -223,6 +243,10 @@ export const DEFAULT_RULES: Record<string, CategoryId> = {
   'bestbuy.com': 'shopping',
   'croma.com': 'shopping',
   'tatacliq.com': 'shopping',
+  'temu.com': 'shopping',
+  'shein.com': 'shopping',
+  'ikea.com': 'shopping',
+  'decathlon.in': 'shopping',
 };
 
 /** Subdomains are separate products; tracked per hostname. */
